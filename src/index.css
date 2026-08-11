@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-ivory-100 text-charcoal font-sans;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ivory-400 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-300;
+  }
+}
+
+@layer components {
+  .neo-card {
+    @apply bg-ivory-50 rounded-2xl shadow-neo;
+  }
+  .neo-card-sm {
+    @apply bg-ivory-50 rounded-xl shadow-neo-sm;
+  }
+  .neo-inset {
+    @apply bg-ivory-100 rounded-xl shadow-neo-inset;
+  }
+  .neo-input {
+    @apply bg-ivory-100 rounded-xl shadow-neo-inset px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/70 outline-none border border-transparent focus:border-gold-300 transition-colors w-full;
+  }
+  .neo-btn {
+    @apply rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2 select-none;
+  }
+  .neo-btn-primary {
+    @apply neo-btn text-white shadow-neo-gold hover:brightness-105;
+    background: linear-gradient(135deg, #cdac55 0%, #b8933d 55%, #9c7832 100%);
+  }
+  .neo-btn-ghost {
+    @apply neo-btn bg-ivory-50 text-charcoal-light shadow-neo-sm hover:text-gold-700 hover:shadow-neo;
+  }
+  .neo-btn-danger {
+    @apply neo-btn bg-red-50 text-red-700 shadow-neo-sm hover:bg-red-100;
+  }
+  .gold-text {
+    background: linear-gradient(120deg, #b8933d, #9c7832);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal-muted;
+  }
+  .table-premium {
+    @apply w-full text-sm;
+  }
+  .table-premium thead th {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted px-4 py-3 whitespace-nowrap;
+  }
+  .table-premium tbody td {
+    @apply px-4 py-3 border-t border-ivory-200 whitespace-nowrap;
+  }
+  .table-premium tbody tr {
+    @apply transition-colors hover:bg-gold-50/60 cursor-default;
+  }
+}
